@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSMMS Links</title>
+  <style>
+    :root{--bg:#ffffff;--card:#ffffff;--accent:#3b82f6;--muted:#9aa5b1;--logo:#ef4444}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+    body{background:#ffffff url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Sand_symbol_icon.png/600px-Sand_symbol_icon.png') no-repeat center top; background-size:100px 100px; display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:20px;color:#0f172a}
+    .card{width:100%;max-width:900px;background:rgba(255,255,255,0.95);border-radius:14px;padding:30px;box-shadow:0 4px 12px rgba(0,0,0,0.1);text-align:center}
+    .logo{font-size:48px;font-weight:800;color:var(--logo);margin-bottom:24px}
+    h1{margin:0 0 12px;font-size:28px;text-align:center}
+    p{margin:0 0 16px;color:var(--muted);text-align:center}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));gap:16px}
+    .btn{display:flex;align-items:center;justify-content:center;padding:16px;border-radius:10px;border:none;background:var(--accent);cursor:pointer;text-decoration:none;color:#fff;font-weight:600;text-align:center;transition:background 0.2s}
+    .btn:hover{background:#2563eb}
+    .btn img{width:20px;height:20px;margin-right:8px}
+    .footer{margin-top:20px;font-size:20px;font-weight:bold;color:#ef4444;text-align:center}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">SSMMS</div>
+
+    <div class="grid" role="list">
+      <a class="btn" role="listitem" href="https://sand.telangana.gov.in/TGSandPortal/Masters/Home" target="_blank" rel="noopener">HOME</a>
+      <a class="btn" role="listitem" href="https://s1.arotp.com/ar/index.php" target="_blank" rel="noopener">AR</a>
+      <a class="btn" role="listitem" href="https://sand.telangana.gov.in/TGSandPortal/Reports/TodaysQuantity" target="_blank" rel="noopener">TodaysQuantity</a>
+      <a class="btn" role="listitem" href="https://sand.telangana.gov.in/TGSandPortal/Reports/ReportSandSales.aspx" target="_blank" rel="noopener">Reports</a>
+      <a class="btn" role="listitem" href="https://sand.telangana.gov.in/TGSandPortal/Reports/AvailableStockyards.aspx" target="_blank" rel="noopener">Available Stockyards</a>
+      <a class="btn" role="listitem" href="https://sand.telangana.gov.in/TGSandPortal/Reports/TrackOrder.aspx?TS=O" target="_blank" rel="noopener">Track Order</a>
+      <a class="btn" role="listitem" href="https://sand.telangana.gov.in/TGSandPortal/Reports/INTTrackOrder.aspx" target="_blank" rel="noopener">Inter State Track Order</a>
+      <a class="btn" role="listitem" href="https://sand.telangana.gov.in/TGSandPortal/Reports/INTReportSandSales.aspx" target="_blank" rel="noopener">Inter State Order Details</a>
+      <a class="btn" role="listitem" href="https://sand.telangana.gov.in/TGSandPortal/Reports/RandomOrderDetails" target="_blank" rel="noopener">Random Orders Details</a>
+      <a class="btn" role="listitem" href="https://sand.telangana.gov.in/TGSandBazaarPortal/Masters/Home.aspx" target="_blank" rel="noopener">SAND BAZAAR</a>
+      <a class="btn" role="listitem" href="https://sand.telangana.gov.in/TGSandBulkWorks/Masters/BlkLogin" target="_blank" rel="noopener">Bulk Login</a>
+      <a class="btn" id="updatesBtn" role="listitem" href="https://sand.telangana.gov.in/TGSandPortal/Reports/UpdatesScrolling" target="_blank" rel="noopener">Updates</a>
+    </div>
+  </div>
+
+  <div class="footer">PSPR</div>
+
+  <audio id="siren" src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg" preload="auto"></audio>
+
+  <script>
+    let lastUpdateContent = null;
+    async function checkUpdates() {
+      try {
+        const response = await fetch('https://sand.telangana.gov.in/TGSandPortal/Reports/UpdatesScrolling');
+        const text = await response.text();
+        if(lastUpdateContent && lastUpdateContent !== text) {
+          const siren = document.getElementById('siren');
+          siren.play().catch(e => console.log('Siren play failed:', e));
+          if(navigator.vibrate) navigator.vibrate([200,100,200]);
+        }
+        lastUpdateContent = text;
+      } catch(e) {
+        console.error('Error checking updates:', e);
+      }
+    }
+    setInterval(checkUpdates, 60000);
+
+    function updateOnlineStatus () {
+      if (!navigator.onLine) alert('You appear to be offline. Some reports may not load.');
+    }
+    window.addEventListener('offline', updateOnlineStatus);
+    window.addEventListener('online', updateOnlineStatus);
+  </script>
+</body>
+</html>
